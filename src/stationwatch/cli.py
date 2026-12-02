@@ -1,8 +1,10 @@
 """Command line: python -m stationwatch.cli sweep"""
 
 import argparse
+import json
 from pathlib import Path
 
+from stationwatch.choose import choose, repeat_over_seeds, summarise, top_candidates
 from stationwatch.config import ConfigError, load_config
 from stationwatch.data import load_data, split_data
 from stationwatch.tracking import read_runs, runs_table
@@ -11,6 +13,7 @@ from stationwatch.train import run_sweep
 SHOW = [
     "run_id",
     "model_type",
+    "seed",
     "logreg_c",
     "forest_n_estimators",
     "forest_max_depth",
@@ -24,7 +27,7 @@ SHOW = [
 def build_parser():
     parser = argparse.ArgumentParser(prog="stationwatch")
     sub = parser.add_subparsers(dest="command", required=True)
-    sweep = sub.add_parser("sweep", help="run the baseline and the sweep")
+    sweep = sub.add_parser("sweep", help="run the baseline, the sweep and the seeds")
     sweep.add_argument("--config", default="configs/base.yaml")
     sweep.add_argument("--seed", type=int)
     sweep.add_argument("--runs-dir")
@@ -44,11 +47,23 @@ def cmd_sweep(args):
         log_file.unlink()  # start a fresh log so the sweep can be repeated
     train, valid, _ = split_data(load_data(), cfg.split_seed)
     run_sweep(cfg, train, valid)
-    table = runs_table(read_runs(cfg.runs_dir))
+
+    candidates = top_candidates(read_runs(cfg.runs_dir))
+    summaries = [
+        summarise(settings, repeat_over_seeds(settings, train, valid))
+        for settings in candidates
+    ]
+    choice = choose(summaries)
+
     out_dir = Path(cfg.reports_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    table = runs_table(read_runs(cfg.runs_dir))
     table.to_csv(out_dir / "results.csv", index=False)
+    (out_dir / "choice.json").write_text(json.dumps(choice, indent=2) + "\n")
     print(table[SHOW].round(4).to_string(index=False))
+    print()
+    print("Chosen:", choice["chosen"]["model_type"])
+    print(choice["reason"])
 
 
 def main(argv=None):
