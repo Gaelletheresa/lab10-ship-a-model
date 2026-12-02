@@ -1,0 +1,26 @@
+{
+  "model_type": "logreg",
+  "settings": {
+    "seed": 0,
+    "split_seed": 0,
+    "model_type": "logreg",
+    "logreg_c": 1.0,
+    "forest_n_estimators": 200,
+    "forest_max_depth": 8,
+    "threshold": 0.5,
+    "runs_dir": "runs",
+    "registry_dir": "registry",
+    "reports_dir": "reports"
+  },
+  "scored_on": "test rows, once, for the chosen model only",
+  "test_metrics": {
+    "test_f1": 0.70298769771529,
+    "test_precision": 0.7490636704119851,
+    "test_recall": 0.6622516556291391,
+    "test_accuracy": 0.8591666666666666,
+    "test_avg_precision": 0.7942668302334196,
+    "test_missed": 102,
+    "test_false_alarms": 67,
+    "test_caught": 200
+  }
+}

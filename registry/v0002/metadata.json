@@ -1,0 +1,86 @@
+{
+  "role": "Shipped version.",
+  "settings": {
+    "seed": 0,
+    "split_seed": 0,
+    "model_type": "logreg",
+    "logreg_c": 1.0,
+    "forest_n_estimators": 200,
+    "forest_max_depth": 8,
+    "threshold": 0.5,
+    "runs_dir": "runs",
+    "registry_dir": "registry",
+    "reports_dir": "reports"
+  },
+  "features": [
+    "hour",
+    "weekday",
+    "temp_c",
+    "rain_mm",
+    "capacity",
+    "bikes_now",
+    "event_nearby",
+    "minutes_since_restock"
+  ],
+  "code_version": "34256f1",
+  "data_fingerprint": "339f18e762758490",
+  "split_sizes": {
+    "train": 3600,
+    "valid": 1200,
+    "test": 1200
+  },
+  "base_rate": 0.2515,
+  "choose_on": "F1 for the 'runs empty' class",
+  "baseline_metrics": {
+    "valid_f1": 0.0,
+    "valid_precision": 0.0,
+    "valid_recall": 0.0,
+    "valid_accuracy": 0.7483333333333333,
+    "valid_avg_precision": 0.25166666666666665,
+    "valid_missed": 302,
+    "valid_false_alarms": 0,
+    "valid_caught": 0
+  },
+  "valid_metrics": {
+    "valid_f1": 0.6608391608391608,
+    "valid_precision": 0.7,
+    "valid_recall": 0.6258278145695364,
+    "valid_accuracy": 0.8383333333333334,
+    "valid_avg_precision": 0.7433281195231911,
+    "valid_missed": 113,
+    "valid_false_alarms": 81,
+    "valid_caught": 189
+  },
+  "seed_summary": {
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "f1_mean": 0.6608391608391608,
+    "f1_min": 0.6608391608391608,
+    "f1_max": 0.6608391608391608
+  },
+  "selection_note": "The mean F1 gap (0.0008) is within the seed range (0.0093), so the top candidates are tied. Tie broken in favour of logreg: simpler and faster.",
+  "test_metrics": {
+    "test_f1": 0.70298769771529,
+    "test_precision": 0.7490636704119851,
+    "test_recall": 0.6622516556291391,
+    "test_accuracy": 0.8591666666666666,
+    "test_avg_precision": 0.7942668302334196,
+    "test_missed": 102,
+    "test_false_alarms": 67,
+    "test_caught": 200
+  },
+  "version": "v0002",
+  "libraries": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.4"
+  },
+  "model_file": "model.joblib",
+  "model_sha256": "a9296122eb79b88e01670caae498fd2613d348ae507f42033074d555c492537b"
+}

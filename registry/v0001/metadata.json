@@ -1,0 +1,76 @@
+{
+  "role": "Runner-up in the sweep. Saved for comparison, not shipped.",
+  "settings": {
+    "seed": 0,
+    "split_seed": 0,
+    "model_type": "forest",
+    "logreg_c": 1.0,
+    "forest_n_estimators": 200,
+    "forest_max_depth": 8,
+    "threshold": 0.5,
+    "runs_dir": "runs",
+    "registry_dir": "registry",
+    "reports_dir": "reports"
+  },
+  "features": [
+    "hour",
+    "weekday",
+    "temp_c",
+    "rain_mm",
+    "capacity",
+    "bikes_now",
+    "event_nearby",
+    "minutes_since_restock"
+  ],
+  "code_version": "34256f1",
+  "data_fingerprint": "339f18e762758490",
+  "split_sizes": {
+    "train": 3600,
+    "valid": 1200,
+    "test": 1200
+  },
+  "base_rate": 0.2515,
+  "choose_on": "F1 for the 'runs empty' class",
+  "baseline_metrics": {
+    "valid_f1": 0.0,
+    "valid_precision": 0.0,
+    "valid_recall": 0.0,
+    "valid_accuracy": 0.7483333333333333,
+    "valid_avg_precision": 0.25166666666666665,
+    "valid_missed": 302,
+    "valid_false_alarms": 0,
+    "valid_caught": 0
+  },
+  "valid_metrics": {
+    "valid_f1": 0.6620450606585788,
+    "valid_precision": 0.6945454545454546,
+    "valid_recall": 0.6324503311258278,
+    "valid_accuracy": 0.8375,
+    "valid_avg_precision": 0.7376770074257397,
+    "valid_missed": 111,
+    "valid_false_alarms": 84,
+    "valid_caught": 191
+  },
+  "seed_summary": {
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "f1_mean": 0.6600756966610625,
+    "f1_min": 0.6550522648083623,
+    "f1_max": 0.6643356643356644
+  },
+  "selection_note": "The mean F1 gap (0.0008) is within the seed range (0.0093), so the top candidates are tied. Tie broken in favour of logreg: simpler and faster.",
+  "version": "v0001",
+  "libraries": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "PyYAML": "6.0.4"
+  },
+  "model_file": "model.joblib",
+  "model_sha256": "ba44d714a8b126e8cfb2862d7b625091daf1cf9f541d0950e239bace0a08d888"
+}

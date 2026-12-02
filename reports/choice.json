@@ -1,0 +1,98 @@
+{
+  "chosen": {
+    "model_type": "logreg",
+    "settings": {
+      "seed": 0,
+      "split_seed": 0,
+      "model_type": "logreg",
+      "logreg_c": 1.0,
+      "forest_n_estimators": 200,
+      "forest_max_depth": 8,
+      "threshold": 0.5,
+      "runs_dir": "runs",
+      "registry_dir": "registry",
+      "reports_dir": "reports"
+    },
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "f1_per_seed": [
+      0.6608391608391608,
+      0.6608391608391608,
+      0.6608391608391608
+    ],
+    "f1_mean": 0.6608391608391608,
+    "f1_min": 0.6608391608391608,
+    "f1_max": 0.6608391608391608,
+    "f1_range": 0.0,
+    "avg_precision_mean": 0.743328119523191
+  },
+  "tied": true,
+  "gap": 0.0007634641780983609,
+  "spread": 0.00928339952730206,
+  "reason": "The mean F1 gap (0.0008) is within the seed range (0.0093), so the top candidates are tied. Tie broken in favour of logreg: simpler and faster.",
+  "candidates": [
+    {
+      "model_type": "logreg",
+      "settings": {
+        "seed": 0,
+        "split_seed": 0,
+        "model_type": "logreg",
+        "logreg_c": 1.0,
+        "forest_n_estimators": 200,
+        "forest_max_depth": 8,
+        "threshold": 0.5,
+        "runs_dir": "runs",
+        "registry_dir": "registry",
+        "reports_dir": "reports"
+      },
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "f1_per_seed": [
+        0.6608391608391608,
+        0.6608391608391608,
+        0.6608391608391608
+      ],
+      "f1_mean": 0.6608391608391608,
+      "f1_min": 0.6608391608391608,
+      "f1_max": 0.6608391608391608,
+      "f1_range": 0.0,
+      "avg_precision_mean": 0.743328119523191
+    },
+    {
+      "model_type": "forest",
+      "settings": {
+        "seed": 0,
+        "split_seed": 0,
+        "model_type": "forest",
+        "logreg_c": 1.0,
+        "forest_n_estimators": 200,
+        "forest_max_depth": 8,
+        "threshold": 0.5,
+        "runs_dir": "runs",
+        "registry_dir": "registry",
+        "reports_dir": "reports"
+      },
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "f1_per_seed": [
+        0.6550522648083623,
+        0.6608391608391608,
+        0.6643356643356644
+      ],
+      "f1_mean": 0.6600756966610625,
+      "f1_min": 0.6550522648083623,
+      "f1_max": 0.6643356643356644,
+      "f1_range": 0.00928339952730206,
+      "avg_precision_mean": 0.7355094271087633
+    }
+  ]
+}

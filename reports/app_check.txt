@@ -1,0 +1,14 @@
+App check for stationwatch
+
+1. Start line (MODEL_ROOT=registry, MODEL_VERSION=v0002):
+stationwatch starting: serving v0002 from 'registry' (model hash a9296122eb79)
+
+2. One prediction for a station I chose.
+Inputs: hour=8, weekday=2, temp_c=12.0, rain_mm=0.0, capacity=23, bikes_now=2, event_nearby=0, minutes_since_restock=300
+Chance this station runs out of bikes next hour: 84.7%. Warning: consider sending a van.
+
+3. Clear message for an out-of-range input (hour=30):
+Input problem: Hour of the day must be between 5 and 22, got 30.
+
+4. Clear message when the app starts with MODEL_VERSION=v9999:
+stationwatch cannot start: Model version 'v9999' not found in 'registry'. Available versions: v0001, v0002.
