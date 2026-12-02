@@ -4,6 +4,8 @@ import json
 import subprocess
 from pathlib import Path
 
+import pandas as pd
+
 
 def code_version():
     """The short Git commit of the code, or 'unknown' if it can't be found."""
@@ -53,3 +55,19 @@ def best_run(runs, metric):
     if not runs:
         raise ValueError("There are no runs to choose from.")
     return max(runs, key=lambda run: run["metrics"][metric])
+
+
+DIR_SETTINGS = ("runs_dir", "registry_dir", "reports_dir")
+
+
+def runs_table(runs):
+    """Flatten the logged runs into a table, one row per run."""
+    rows = []
+    for run in runs:
+        row = {"run_id": run["run_id"]}
+        row.update({k: v for k, v in run["settings"].items() if k not in DIR_SETTINGS})
+        row["data_fingerprint"] = run["data_fingerprint"]
+        row["code_version"] = run["code_version"]
+        row.update(run["metrics"])
+        rows.append(row)
+    return pd.DataFrame(rows)

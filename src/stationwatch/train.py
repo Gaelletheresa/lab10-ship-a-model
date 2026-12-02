@@ -1,6 +1,6 @@
 """Build, fit and score models. Only the validation rows are used here."""
 
-from dataclasses import asdict
+from dataclasses import asdict, replace
 
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
@@ -86,3 +86,22 @@ def run_baseline(cfg, train, valid, log=True):
         settings = {**asdict(cfg), "model_type": "baseline"}
         log_run(cfg.runs_dir, settings, fingerprint(train), metrics)
     return metrics
+
+
+SWEEP = [
+    {"model_type": "logreg", "logreg_c": 0.01},
+    {"model_type": "logreg", "logreg_c": 0.1},
+    {"model_type": "logreg", "logreg_c": 1.0},
+    {"model_type": "logreg", "logreg_c": 10.0},
+    {"model_type": "forest", "forest_n_estimators": 100, "forest_max_depth": 4},
+    {"model_type": "forest", "forest_n_estimators": 200, "forest_max_depth": 6},
+    {"model_type": "forest", "forest_n_estimators": 200, "forest_max_depth": 8},
+    {"model_type": "forest", "forest_n_estimators": 300, "forest_max_depth": 12},
+]
+
+
+def run_sweep(cfg, train, valid):
+    """Run the baseline and every setting in SWEEP, logging each run."""
+    run_baseline(cfg, train, valid)
+    for settings in SWEEP:
+        run_experiment(replace(cfg, **settings), train, valid)
