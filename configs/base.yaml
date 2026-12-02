@@ -1,0 +1,5 @@
+seed: 0
+split_seed: 0
+model_type: logreg
+logreg_c: 1.0
+threshold: 0.5

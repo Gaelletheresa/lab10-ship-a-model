@@ -1,0 +1,6 @@
+seed: 0
+split_seed: 0
+model_type: forest
+forest_n_estimators: 200
+forest_max_depth: 8
+threshold: 0.5

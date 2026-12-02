@@ -42,7 +42,7 @@ def cmd_sweep(args):
     log_file = Path(cfg.runs_dir) / "runs.jsonl"
     if log_file.exists():
         log_file.unlink()  # start a fresh log so the sweep can be repeated
-    train, valid, _ = split_data(load_data(), cfg.seed)
+    train, valid, _ = split_data(load_data(), cfg.split_seed)
     run_sweep(cfg, train, valid)
     table = runs_table(read_runs(cfg.runs_dir))
     out_dir = Path(cfg.reports_dir)

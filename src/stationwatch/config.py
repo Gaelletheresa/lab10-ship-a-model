@@ -17,6 +17,7 @@ class ConfigError(ValueError):
 @dataclass(frozen=True)
 class Config:
     seed: int = 0
+    split_seed: int = 0
     model_type: str = "logreg"
     logreg_c: float = 1.0
     forest_n_estimators: int = 200
@@ -29,6 +30,8 @@ class Config:
     def __post_init__(self):
         if self.seed < 0:
             raise ConfigError(f"seed must be 0 or more, got {self.seed}")
+        if self.split_seed < 0:
+            raise ConfigError(f"split_seed must be 0 or more, got {self.split_seed}")
         if self.model_type not in MODEL_TYPES:
             raise ConfigError(
                 f"model_type must be one of {MODEL_TYPES}, got {self.model_type!r}"
